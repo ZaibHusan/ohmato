@@ -1,0 +1,75 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Build outputs and caches
+dist/
+build/
+out/
+coverage/
+.next/
+.nuxt/
+.output/
+.cache/
+.turbo/
+.parcel-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local environment files; examples must contain placeholders only
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Credentials and private keys
+secrets/
+credentials/
+.ssh/
+.aws/
+.npmrc
+.pypirc
+credentials.json
+credentials.*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+
+# Logs and temporary files
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Designated large asset folders (at any depth)
+# Small assets elsewhere remain eligible for Git.
+large-assets/
+large-media/
+raw-media/
+videos/
+
+# Local sensitive records (at any depth)
+# Prefer secure storage outside the repository.
+sensitive/
+private-documents/
+confidential/
+local-only/
+*.private.*
+*.sensitive.*
