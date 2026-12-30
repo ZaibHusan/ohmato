@@ -1,0 +1,346 @@
+:root {
+  --ohmato-primary: #0046ff;
+  --ohmato-primary-deep: #0031bd;
+  --ohmato-primary-soft: rgba(0, 70, 255, 0.09);
+  --ohmato-navy: #041028;
+  --ohmato-slate: #43526e;
+  --ohmato-muted: #6e7d99;
+  --ohmato-bg: #f6f9ff;
+  --ohmato-surface: rgba(255, 255, 255, 0.88);
+  --ohmato-border: rgba(0, 70, 255, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--ohmato-bg);
+  color: var(--ohmato-navy);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.ohmato-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 50% -12%, rgba(0, 70, 255, 0.16), transparent 52%),
+    radial-gradient(circle at 88% 25%, rgba(37, 99, 255, 0.09), transparent 40%),
+    linear-gradient(180deg, #ffffff 0%, #f4f8ff 58%, #eef4ff 100%);
+  isolation: isolate;
+}
+
+.ohmato-grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(0, 70, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 70, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.82) 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.82) 25%, transparent 78%);
+  pointer-events: none;
+}
+
+.ohmato-container {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* Header */
+.ohmato-header {
+  padding: 18px 0 8px;
+}
+
+.ohmato-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--ohmato-border);
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(4, 16, 40, 0.04);
+}
+
+.ohmato-brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.ohmato-full-logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.ohmato-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--ohmato-primary-soft);
+  border: 1px solid rgba(0, 70, 255, 0.22);
+  color: var(--ohmato-primary);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ohmato-pulse-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ohmato-primary);
+}
+
+.ohmato-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: var(--ohmato-primary);
+  opacity: 0.45;
+  animation: ohmatoPulse 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ohmatoPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Main Hero — Compact & Centered */
+.ohmato-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 18px 0 24px;
+}
+
+.ohmato-hero {
+  text-align: center;
+  width: 100%;
+}
+
+.ohmato-badge-halo {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  padding: 5px;
+  background: #ffffff;
+  box-shadow:
+    0 14px 34px rgba(0, 70, 255, 0.2),
+    0 0 0 1px rgba(0, 70, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ohmato-badge-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.ohmato-title {
+  font-size: clamp(1.95rem, 4.3vw, 3.1rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--ohmato-navy);
+  max-width: 740px;
+  margin: 0 auto 14px;
+}
+
+.ohmato-title-accent {
+  display: block;
+  background: linear-gradient(135deg, #0046ff 0%, #2a7bff 55%, #0031bd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ohmato-subtitle {
+  font-size: clamp(0.96rem, 1.6vw, 1.08rem);
+  line-height: 1.58;
+  color: var(--ohmato-slate);
+  max-width: 560px;
+  margin: 0 auto 28px;
+  font-weight: 500;
+}
+
+/* Two Compact Platform Cards */
+.ohmato-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 740px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.ohmato-card {
+  padding: 22px 22px;
+  border-radius: 20px;
+  background: var(--ohmato-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--ohmato-border);
+  box-shadow: 0 10px 28px rgba(4, 16, 40, 0.045);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.ohmato-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 70, 255, 0.34);
+  box-shadow: 0 16px 34px rgba(0, 70, 255, 0.1);
+}
+
+.ohmato-card-plus {
+  background: linear-gradient(145deg, #041028 0%, #071d49 58%, #0037c8 100%);
+  border-color: rgba(37, 99, 255, 0.35);
+  color: #ffffff;
+  box-shadow: 0 14px 34px rgba(0, 55, 200, 0.22);
+}
+
+.ohmato-card-plus:hover {
+  border-color: rgba(96, 165, 250, 0.6);
+  box-shadow: 0 18px 38px rgba(0, 55, 200, 0.3);
+}
+
+.ohmato-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ohmato-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--ohmato-primary-soft);
+  color: var(--ohmato-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ohmato-card-plus .ohmato-card-icon {
+  background: rgba(255, 255, 255, 0.13);
+  color: #93c5fd;
+}
+
+.ohmato-card-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ohmato-primary-soft);
+  color: var(--ohmato-primary);
+}
+
+.ohmato-card-plus .ohmato-card-tag {
+  background: rgba(255, 255, 255, 0.12);
+  color: #bfdbfe;
+}
+
+.ohmato-card-title {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--ohmato-navy);
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.ohmato-card-plus .ohmato-card-title {
+  color: #ffffff;
+}
+
+.ohmato-card-desc {
+  font-size: 0.9rem;
+  line-height: 1.52;
+  color: var(--ohmato-slate);
+}
+
+.ohmato-card-plus .ohmato-card-desc {
+  color: rgba(241, 245, 249, 0.86);
+}
+
+/* Minimal Footer */
+.ohmato-footer {
+  padding: 14px 0 20px;
+  border-top: 1px solid rgba(0, 70, 255, 0.08);
+}
+
+.ohmato-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--ohmato-muted);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .ohmato-dual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ohmato-header-inner {
+    padding: 10px 14px;
+  }
+
+  .ohmato-full-logo {
+    height: 26px;
+  }
+
+  .ohmato-status-pill {
+    font-size: 0.64rem;
+    padding: 5px 9px;
+  }
+
+  .ohmato-footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
