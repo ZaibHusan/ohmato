@@ -1,0 +1,6 @@
+
+
+export const CORS_ORIGINS = [
+    "http://localhost:5173",
+    "http://localhost:51744",
+]
